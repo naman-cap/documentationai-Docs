@@ -1,0 +1,135 @@
+---
+title: Getting Started with Capillarytech
+description: Quickly set up your Capillarytech account and launch your first loyalty program to engage customers right away.
+---
+
+## Prerequisites
+
+<Callout kind="info" title="Before You Begin">
+Ensure you have:
+- A valid email address for account creation
+- Access to the Capillarytech dashboard at `https://dashboard.example.com`
+- Basic knowledge of loyalty program concepts
+</Callout>
+
+## Create Your Account
+
+Follow these steps to sign up for Capillarytech and access your loyalty management platform.
+
+<Steps>
+  <Step title="Visit the Signup Page" icon="external-link">
+    Navigate to `https://dashboard.example.com/signup`.
+  </Step>
+  <Step title="Enter Your Details" icon="user">
+    Provide your email, create a strong password, and complete the verification.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification link and click to activate your account.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Answer a few questions about your business to customize your dashboard.
+  </Step>
+</Steps>
+
+## Log In and Navigate the Dashboard
+
+Once logged in, familiarize yourself with the main interface.
+
+<Tabs>
+  <Tab title="Campaigns" icon="bar-chart">
+    Access loyalty campaigns from the left sidebar. Create new programs or view analytics.
+  </Tab>
+  <Tab title="Customers" icon="users">
+    Manage customer profiles and segments. Use filters for targeted engagement.
+  </Tab>
+  <Tab title="AI Tools" icon="zap">
+    Enable personalization features under the AI section for smart recommendations.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+Pro tip: Use the search bar at the top to quickly find campaigns or customers.
+</Callout>
+
+## Configure Your First Loyalty Campaign
+
+Set up a simple points-based loyalty program.
+
+<Steps>
+  <Step title="Create New Campaign" icon="plus">
+    Click `New Campaign` in the Campaigns tab.
+  </Step>
+  <Step title="Define Rules" icon="settings">
+    Set earn rules (e.g., 1 point per `{1}` spent) and redeem thresholds.
+  </Step>
+  <Step title="Add Rewards" icon="gift">
+    Configure rewards like discounts or free items.
+  </Step>
+  <Step title="Launch" icon="rocket">
+    Review and publish your campaign to go live.
+  </Step>
+</Steps>
+
+## Enable AI Personalization Basics
+
+Integrate AI tools via API for personalized experiences.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/personalize', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      customerId: 'cust_12345',
+      campaignId: 'camp_67890'
+    })
+  });
+  const data = await response.json();
+  console.log(data.recommendations);
+  ```
+  ```python
+  import requests
+
+  url = 'https://api.example.com/v1/personalize'
+  headers = {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+  }
+  data = {
+      'customerId': 'cust_12345',
+      'campaignId': 'camp_67890'
+  }
+  response = requests.post(url, json=data, headers=headers)
+  print(response.json()['recommendations'])
+  ```
+</CodeGroup>
+
+<ParamField path="customerId" param-type="string" required="true">
+  Unique customer identifier.
+</ParamField>
+
+<ParamField path="campaignId" param-type="string" required="true">
+  ID of the loyalty campaign.
+</ParamField>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your API integrations.
+  </Card>
+  <Card title="Advanced Campaigns" icon="trending-up" href="/introduction">
+    Dive deeper into features.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with releases.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  - Unable to log in? Reset your password via the forgot link.
+  - API errors? Verify your `{API_KEY}` is active.
+</Expandable>

@@ -1,0 +1,156 @@
+---
+title: Core Features of Capillarytech
+description: Explore the essential tools and capabilities that power Capillarytech's loyalty management platform for enhanced customer retention.
+---
+
+## Overview
+
+Capillarytech provides a comprehensive loyalty management platform that helps you build engaging customer experiences. You can create scalable loyalty programs, deliver personalized rewards using AI, gain insights from analytics dashboards, and execute targeted engagement strategies through advanced segmentation. These features work together to boost retention and lifetime value.
+
+<Callout kind="info">
+Capillarytech integrates seamlessly with your existing CRM and e-commerce systems for a unified customer view.
+</Callout>
+
+## Key Features
+
+Discover the core capabilities at a glance.
+
+<Columns cols={2}>
+  <Card title="Loyalty Program Management" icon="award" href="#loyalty-programs">
+    Build and manage multi-tier programs with points, tiers, and redemptions.
+  </Card>
+  <Card title="AI-Powered Personalization" icon="zap" href="#ai-personalization">
+    Use AI to deliver hyper-personalized rewards based on customer behavior.
+  </Card>
+  <Card title="Analytics Dashboards" icon="bar-chart-3" href="#analytics">
+    Track performance with real-time dashboards and custom reports.
+  </Card>
+  <Card title="Customer Segmentation" icon="users" href="#segmentation">
+    Segment audiences and launch targeted campaigns effortlessly.
+  </Card>
+</Columns>
+
+## Building and Managing Loyalty Programs
+
+Create flexible loyalty programs tailored to your brand. You define rules for earning points, advancing tiers, and redeeming rewards. Capillarytech handles the backend logic, including expiration rules and fraud detection.
+
+### Quick Setup Steps
+
+<Steps>
+  <Step title="Define Program Structure" icon="settings">
+    Choose point-based, tiered, or hybrid models.
+
+    <CodeGroup tabs="API,cURL">
+    ````javascript
+    const response = await fetch('https://api.example.com/v1/loyalty/programs', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer YOUR_TOKEN', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'VIP Loyalty',
+        type: 'tiered',
+        tiers: [{ name: 'Silver', pointsRequired: 1000 }]
+      })
+    });
+    ````
+    ````bash
+    curl -X POST https://api.example.com/v1/loyalty/programs \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "name": "VIP Loyalty",
+        "type": "tiered",
+        "tiers": [{"name": "Silver", "pointsRequired": 1000}]
+      }'
+    ````
+    </CodeGroup>
+  </Step>
+  <Step title="Configure Rules" icon="edit-3">
+    Set earning rates, like `1 point per $1 spent`.
+  </Step>
+  <Step title="Launch and Monitor" icon="rocket">
+    Activate the program and view member enrollments.
+  </Step>
+</Steps>
+
+## Leveraging AI for Hyper-Personalized Rewards
+
+Capillarytech's AI engine analyzes purchase history, browsing patterns, and preferences to recommend rewards. You enable this with a single configuration, and the platform suggests optimal offers in real-time.
+
+<ParamField path="customerId" param-type="string" required="true">
+  Unique customer identifier for personalization.
+</ParamField>
+
+<ParamField body="preferences" param-type="object" required="false">
+  Customer preferences like `{ "favoriteCategory": "electronics" }`.
+</ParamField>
+
+<Tabs>
+  <Tab title="JavaScript SDK" icon="code">
+    ````javascript
+    import { CapillaryAI } from '@capillarytech/sdk';
+
+    const ai = new CapillaryAI('YOUR_API_KEY');
+    const rewards = await ai.getPersonalizedRewards('cust_12345');
+    console.log(rewards); // [{ id: 'rew_001', value: '20% off' }]
+    ````
+  </Tab>
+  <Tab title="Python" icon="python">
+    ````python
+    from capillarytech import CapillaryAI
+
+    ai = CapillaryAI(api_key='YOUR_API_KEY')
+    rewards = ai.get_personalized_rewards(customer_id='cust_12345')
+    print(rewards)  # [{'id': 'rew_001', 'value': '20% off'}]
+    ````
+  </Tab>
+</Tabs>
+
+## Analytics Dashboards for Performance Insights
+
+Access intuitive dashboards to monitor key metrics like redemption rates, churn, and ROI. You customize widgets and set alerts for anomalies.
+
+```mermaid
+graph TD
+    A[Data Sources] --> B[Analytics Engine]
+    B --> C[Dashboards]
+    C --> D[Alerts & Reports]
+    D --> E[Actions]
+```
+
+<Callout kind="tip">
+Export reports in CSV or PDF for stakeholder reviews.
+</Callout>
+
+## Customer Segmentation and Engagement Strategies
+
+Segment customers by RFM (Recency, Frequency, Monetary) scores or custom criteria. Launch omnichannel campaigns via email, SMS, or push notifications.
+
+<Expandable title="Advanced Segmentation Example" default-open="false">
+  Create segments like "High-value churn risks":
+
+  | Criterion      | Value              | Operator |
+  |----------------|--------------------|----------|
+  | Last Purchase | `<30` days        | AND     |
+  | Lifetime Value| `>500`            | AND     |
+  | Recent Activity| `=0` transactions |         |
+</Expandable>
+
+<Columns cols={3}>
+  <Card title="Email Campaigns" icon="mail" href="#">
+    Automated personalized emails.
+  </Card>
+  <Card title="SMS Blasts" icon="message-circle" href="#">
+    High-open-rate SMS offers.
+  </Card>
+  <Card title="Push Notifications" icon="smartphone" href="#">
+    In-app engagement triggers.
+  </Card>
+</Columns>
+
+## Best Practices
+
+- Start simple with one loyalty program before scaling.
+- A/B test reward types for optimal engagement.
+- Regularly review analytics to refine segments.
+
+Combine these features to drive loyalty and growth with Capillarytech.

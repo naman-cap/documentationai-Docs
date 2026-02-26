@@ -1,0 +1,127 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, feature enhancements, and improvements in Capillarytech.
+---
+
+## Recent Releases
+
+<Callout kind="info">
+  Check this changelog regularly for the latest updates to Capillarytech. Each release includes new AI-driven loyalty features, performance improvements, and bug fixes to enhance your loyalty management experience.
+</Callout>
+
+<Update label="2025-02-15" description="v2.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Introduced `aiRA Magic Wand` for hyper-personalized loyalty recommendations using advanced AI models.
+- Added real-time customer segmentation with predictive analytics for dynamic loyalty tiers.
+
+## Improvements
+
+- Enhanced dashboard performance by `>30%` with optimized data querying.
+- Improved webhook reliability for loyalty event notifications.
+
+## Bug Fixes
+
+- Fixed intermittent sync issues with external CRM systems.
+- Resolved UI glitches in the campaign builder on mobile devices.
+
+</Update>
+
+<Update label="2025-01-10" description="v2.2.0" tags={["bugfix", "improvement"]}>
+
+## Improvements
+
+- Upgraded loyalty engine to support next-gen AI-first personalization at scale.
+- Optimized database queries reducing load times by `50ms` on average.
+
+## Bug Fixes
+
+- Patched security vulnerability in token validation (CVE-2025-001).
+- Fixed reward redemption failures during peak traffic hours.
+- Corrected export functionality for loyalty reports in CSV format.
+
+</Update>
+
+<Update label="2024-12-01" description="v2.1.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched Blue Rewards integration for seamless loyalty program management.
+- Added multi-channel support for SMS, email, and push notifications.
+
+## Breaking Changes
+
+- Updated API authentication to require `Bearer {YOUR_TOKEN}` format exclusively.
+- Deprecated legacy `v1` endpoints; migrate to `v2` for continued support.
+
+## Bug Fixes
+
+- Stabilized API rate limiting to prevent false `429` errors.
+
+</Update>
+
+## Upgrade Process
+
+Follow these steps to upgrade Capillarytech to the latest version.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+    Create a full backup of your loyalty data and configurations.
+
+    ```
+    mysqldump -u user -p capillarytech > backup.sql
+    ```
+
+  </Step>
+  <Step title="Update Package" icon="download">
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm install @capillarytech/core@latest
+````
+      </Tab>
+      <Tab title="Docker" icon="docker">
+````bash
+docker pull capillarytech/core:latest
+docker-compose up -d
+````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Run Migrations" icon="database">
+    ```
+    npx capillarytech migrate
+    ```
+  </Step>
+  <Step title="Verify Deployment" icon="check-circle">
+    Test key endpoints like `/api/loyalty/rewards`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  After upgrading, review the [migration guide](/migration) for any breaking changes specific to your setup.
+</Callout>
+
+## Upcoming Roadmap
+
+Explore what's coming next for Capillarytech.
+
+<Columns cols={3}>
+  <Card title="AI Enhancements" icon="zap" href="/roadmap/ai">
+    Deeper integration with generative AI for loyalty content creation.
+  </Card>
+  <Card title="Global Expansion" icon="globe" href="/roadmap/global">
+    Multi-language support and regional compliance features.
+  </Card>
+  <Card title="Analytics Pro" icon="bar-chart-3" href="/roadmap/analytics">
+    Advanced predictive insights and custom dashboards.
+  </Card>
+</Columns>
+
+## Quick Links
+
+- [Release Notes Archive](/changelog/archive)
+- [Migration Guide](/migration)
+- [Status Page](https://status.capillarytech.com)
